@@ -67,6 +67,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b2230;font-family:Pr
   <button class="pill on" id="bMark">표시</button>
   <button class="pill on" id="bSnd">소리</button>
   <button class="pill" id="bHelp">도움말</button>
+  <button class="pill" id="bHome">처음으로</button>
 </div>
 <div id="panel" class="ui"></div>
 <canvas id="map" class="ui" width="210" height="170"></canvas>
@@ -331,7 +332,7 @@ let padOpen=null;
   cb(0.03,0.03,6.3,bas(0xffe2b0),0.06,2.36,3.78);
   const BW=5.3,BH=1.25;const sh=new THREE.Shape();const R=0.72;sh.moveTo(R,0);sh.lineTo(BW,0);sh.lineTo(BW,BH);sh.lineTo(0,BH);sh.lineTo(0,R);sh.absarc(R,R,R,Math.PI,Math.PI*1.5,false);
   const wc=document.createElement('canvas');wc.width=1024;wc.height=242;const wg=wc.getContext('2d');wg.fillStyle='#fbfcfc';wg.fillRect(0,0,1024,242);
-  wg.fillStyle='#1f6fd6';wg.font='800 34px '+FONT;wg.fillText('AI꿈터 개소를 축하합니다!',420,70);wg.fillStyle='#e0492f';wg.font='700 26px '+FONT;wg.fillText('Play. Learn. Dream',470,120);
+  
   const wt=new THREE.CanvasTexture(wc);wt.repeat.set(1/BW,1/BH);wt.anisotropy=4;
   const wb=new THREE.Mesh(new THREE.ShapeGeometry(sh,24),new THREE.MeshBasicMaterial({map:wt}));wb.rotation.y=Math.PI/2;wb.position.set(0.045,0.95,6.2);scene.add(wb);
   const fr=new THREE.Mesh(new THREE.ShapeGeometry((()=>{const s=new THREE.Shape();const o=0.05,R2=R+o;s.moveTo(R2-o,-o);s.lineTo(BW+o,-o);s.lineTo(BW+o,BH+o);s.lineTo(-o,BH+o);s.lineTo(-o,R2-o);s.absarc(R,R,R2,Math.PI,Math.PI*1.5,false);return s;})(),24),mOak);fr.rotation.y=Math.PI/2;fr.position.set(0.04,0.95,6.2);scene.add(fr);
@@ -472,8 +473,6 @@ let focus=null;
   // 자석 블록 벽
   const BCOL=[0xe53935,0x1e88e5,0xfdd835,0x43a047,0xfb8c00,0x1565c0,0x8e8e8e,0xffffff,0x212121];
   function magnet(y,z){const b=cb(0.022,0.045,0.09,lam(pick(BCOL)),X-0.14,y,z);b.rotation.x=rnd(-1.2,1.2);b.userData.pass=true;return b;}
-  for(let i=0;i<24;i++)magnet(rnd(1.35,1.95),rnd(3.0,3.5));
-  reg(niche,{id:'magnet',name:'자석 블록 벽',zone:'AI꿈터',mp:new THREE.Vector3(X-0.3,2.05,3.25),desc:'전시대 벽에는 철판이 들어 있어 자석 블록을 붙여 픽셀 그림을 만들 수 있습니다. 벽을 누르면 누른 자리에 블록이 붙습니다.',act(h){if(h){magnet(h.point.y,h.point.z);tone(rnd(500,900),0,0.05,'square',0.04);}}});
   // 하부 수납장
   const cx0=X-0.6;bx(cx0,X,0.08,0.82,2.4,5.65,mOak);bx(cx0+0.02,X,0,0.08,2.42,5.63,mWhite);bx(cx0-0.015,X,0.82,0.855,2.38,5.67,mWhite);
   [2.4,2.96,3.52,4.08,4.62,4.66,5.16].forEach(z=>bx(cx0-0.004,cx0,0.08,0.82,z,z+0.006,mOakD));bx(cx0-0.006,cx0,0,0.855,4.62,4.66,mWhite);
@@ -518,9 +517,9 @@ const TABLES=[];
   function chair(x,z,ry){const g=grp(x,0,z);g.rotation.y=ry;cb(0.4,0.035,0.4,mChair,0,0.43,0,g);const b=cb(0.38,0.3,0.03,mChair,0,0.66,0.2,g);b.rotation.x=0.12;cb(0.14,0.03,0.035,lam(0x93a04f),0,0.62,0.215,g);[[-0.17,-0.17],[0.17,-0.17],[-0.17,0.19],[0.17,0.19]].forEach(p=>cb(0.025,0.43,0.025,mWhite,p[0],0.215,p[1],g));[[-0.17,0.19],[0.17,0.19]].forEach(p=>cb(0.025,0.3,0.025,mWhite,p[0],0.58,p[1]+0.015,g));}
   [5.0,7.4,9.8].forEach((x,ci)=>[2.45,5.15].forEach((z,ri)=>{
     [-0.3,0.3].forEach(dz=>{bx(x-0.6,x+0.6,TY-0.015,TY+0.015,z+dz-0.298,z+dz+0.298,mWhite);[[-0.55,-0.25],[0.55,-0.25],[-0.55,0.25],[0.55,0.25]].forEach(p=>cb(0.05,TY-0.015,0.05,mWhite,x+p[0],(TY-0.015)/2,z+dz+p[1]));});
-    [-0.3,0.3].forEach(dx=>{chair(x+dx,z-0.86,Math.PI);chair(x+dx,z+0.86,0);});
-    const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.5,2.3),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.08,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(x,0.004,z);scene.add(sh);
-    col(x-0.62,x+0.62,z-1.05,z+1.05);TABLES.push({x,z,y:TY+0.015});
+    [-0.3,0.3].forEach(dx=>{chair(x+dx,z-0.56,Math.PI);chair(x+dx,z+0.56,0);});
+    const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.9),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.08,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(x,0.004,z);scene.add(sh);
+    col(x-0.62,x+0.62,z-0.8,z+0.8);TABLES.push({x,z,y:TY+0.015});
     cb(0.12,0.01,0.12,mGray,x+0.95,0.005,z);
   }));
 })();
@@ -678,8 +677,6 @@ const TABLES=[];
   reg(cb(0.5,0.3,0.02,new THREE.MeshBasicMaterial({visible:false}),0.4,1.75,0.52,E[4]),{id:'cab',name:'교구 진열장',zone:'준비실',desc:'준비실 양쪽 벽은 모두 진열장입니다. 유리문 너머로 교구가 보여 찾기 쉽고, 아래 서랍과 문 안에는 부속품과 소모품을 넣습니다. 유리문이나 교구 상자를 누르면 문이 열리고 설명이 나옵니다.',act(){E[4].userData.toggle();}});
   // 준비 테이블과 의자
   bx(14.15,15.05,0.69,0.72,1.9,5.5,mMaple);[[14.2,1.95],[15.0,1.95],[14.2,5.45],[15.0,5.45],[14.2,3.7],[15.0,3.7]].forEach(p=>cb(0.06,0.69,0.06,mWhite,p[0],0.345,p[1]));col(14.1,15.1,1.85,5.55);
-  for(let i=0;i<4;i++)cb(0.42,0.2,0.56,new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:0.35,depthWrite:false}),14.6,0.83+i*0.21,4.7).userData.pass=true;
-  cb(0.2,0.06,0.12,lam(0xf2c230),14.5,0.75,5.25);cb(0.22,0.08,0.14,lam(0xd9a066),14.45,0.76,5.05);
   [[14.0,2.6,Math.PI/2],[15.2,2.4,-Math.PI/2],[14.0,3.5,Math.PI/2]].forEach(c=>{const g=grp(c[0],0,c[1]);g.rotation.y=c[2];cb(0.4,0.035,0.4,mChair,0,0.43,0,g);cb(0.38,0.3,0.03,mChair,0,0.66,0.2,g);[[-0.17,-0.17],[0.17,-0.17],[-0.17,0.19],[0.17,0.19]].forEach(p=>cb(0.025,0.43,0.025,mWhite,p[0],0.215,p[1],g));});
   // 북쪽 벽: 스위치, 빗자루, 손수레 / 천장
   bx(14.35,14.47,1.14,1.27,0,0.015,mWhite);bx(14.52,14.64,1.14,1.27,0,0.015,lam(0xe9e9e4));bx(14.7,14.82,1.14,1.27,0,0.015,lam(0xe9e9e4));
@@ -800,6 +797,7 @@ function openPanel(mode){if(panelMode===mode){closePanel();return;}panelMode=mod
   if(mode==='help'){p.innerHTML='<h3>도움말</h3><p><b>컴퓨터</b><br>W A S D 또는 방향키: 이동<br>마우스를 누른 채 끌기, Q E: 둘러보기<br>Shift: 빠르게 걷기<br>기구 누르기: 작동과 설명</p><p><b>모바일</b><br>왼쪽 아래 조이스틱: 이동<br>화면 밀기: 둘러보기<br>기구 톡 누르기: 작동과 설명</p><p>자동문과 준비실 문은 가까이 가면 열립니다. 길을 잃으면 「바로 가기」를 누르세요.</p>';}
   p.style.display='block';}
 $('bGo').onclick=()=>openPanel('go');$('bList').onclick=()=>openPanel('list');$('bHelp').onclick=()=>openPanel('help');
+$('bHome').onclick=()=>{closePanel();hideCard();clearFocus();P.x=2.3;P.z=-2.3;P.yaw=Math.PI;P.pitch=-0.03;P.sit=null;$('start').style.display='flex';};
 $('bMark').onclick=function(){showMarks=!showMarks;this.classList.toggle('on',showMarks);markers.forEach(m=>m.visible=showMarks);};
 $('bSnd').onclick=function(){soundOn=!soundOn;this.classList.toggle('on',soundOn);};
 
