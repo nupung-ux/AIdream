@@ -296,9 +296,9 @@ const fold={t:0,target:0,panels:[]};
   const arch=ctex(1024,170,(g,w,h)=>{g.fillStyle='#ecebe8';g.fillRect(0,0,w,h);g.fillStyle='#c8c7c3';for(let i=1;i<12;i++)g.fillRect(i*w/12,0,1.5,h);
     const A=(x,ww,top,c,down)=>{g.fillStyle=c;g.beginPath();if(down){g.moveTo(x,0);g.lineTo(x,h-top-ww/2);g.arc(x+ww/2,h-top-ww/2,ww/2,Math.PI,0,true);g.lineTo(x+ww,0);}else{g.moveTo(x,h);g.lineTo(x,top+ww/2);g.arc(x+ww/2,top+ww/2,ww/2,Math.PI,0);g.lineTo(x+ww,h);}g.closePath();g.fill();};
     A(20,120,20,'#cfdde0');A(150,54,34,'#e7b3a6');A(210,54,52,'#b9cdb6');A(360,150,36,'#22365c',true);A(520,50,30,'#e6c36a',true);A(574,54,10,'#e3aca0',true);A(720,150,56,'#22365c');A(876,52,36,'#e6c36a');A(932,54,14,'#b9cdb6');});
-  plane(4.9,0.8,new THREE.MeshLambertMaterial({map:arch}),'N',6.95,0.82,z-0.004);
-  plane(4.9,0.15,new THREE.MeshLambertMaterial({map:panelTex}),'N',6.95,2.525,z-0.004);
-  bx(4.86,9.04,1.22,1.25,z-0.03,0,mOak);bx(4.86,9.04,2.45,2.48,z-0.03,0,mOak);bx(4.86,4.9,1.22,2.48,z-0.03,0,mOak);bx(9.0,9.04,1.22,2.48,z-0.03,0,mOak);
+  plane(4.28,0.8,new THREE.MeshLambertMaterial({map:arch}),'N',7.05,0.82,z-0.006);
+  plane(4.28,0.15,new THREE.MeshLambertMaterial({map:panelTex}),'N',7.05,2.525,z-0.006);
+  bx(4.9,9.0,1.25,1.28,z-0.03,0.012,mOak);bx(4.9,9.0,2.42,2.45,z-0.03,0.012,mOak);bx(4.9,4.93,1.28,2.42,z-0.03,0.012,mOak);bx(8.97,9.0,1.28,2.42,z-0.03,0.012,mOak);
   // 벤치와 방석
   bx(4.5,9.2,0,0.42,z-0.5,z,mOak);cyl(0.25,0.42,mOak,9.2,0.21,z-0.25);cyl(0.25,0.42,mOak,4.5,0.21,z-0.25);
   const cu=lam(0xf0e3a4);[5.3,6.85,8.4].forEach(x=>bx(x-0.68,x+0.68,0.42,0.5,z-0.48,z-0.04,cu));col(4.3,9.4,z-0.52,z);
@@ -320,7 +320,7 @@ const fold={t:0,target:0,panels:[]};
 // 스마트 윈도우
 const smart={on:false};
 (function(){const m=new THREE.MeshPhongMaterial({color:0xcfe6ee,transparent:true,opacity:0.14,shininess:100,side:THREE.DoubleSide,depthWrite:false});
-  const w=new THREE.Mesh(new THREE.PlaneGeometry(4.1,1.2),m);w.position.set(6.95,1.85,-0.1);scene.add(w);[6.27,7.63].forEach(x=>bx(x-0.004,x+0.004,1.25,2.45,-0.105,-0.095,mAlu));
+  const w=new THREE.Mesh(new THREE.PlaneGeometry(4.04,1.14),m);w.position.set(6.95,1.85,-0.1);scene.add(w);[6.27,7.63].forEach(x=>bx(x-0.004,x+0.004,1.28,2.42,-0.105,-0.095,mAlu));
   reg(w,{id:'smart',name:'스마트 윈도우',zone:'복도',mp:new THREE.Vector3(6.95,2.2,-0.3),desc:'전기를 넣으면 투명해지고 끄면 불투명해지는 유리입니다. 평소에는 복도에서 수업을 참관할 수 있게 투명하게 두고, 집중이 필요한 활동 때는 불투명하게 바꿉니다. 누를 때마다 바뀝니다.',
     act(){smart.on=!smart.on;const a=m.opacity,b=smart.on?0.93:0.14;anim(0.5,k=>{m.opacity=a+(b-a)*k;m.color.setHex(smart.on?0xf2f6f6:0xcfe6ee);});tone(smart.on?420:640,0,0.15,'sine',0.05);bubble(new THREE.Vector3(6.95,2.25,P.z<0?-0.4:0.3),smart.on?'불투명':'투명',1.6);}});
 })();
