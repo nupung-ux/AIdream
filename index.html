@@ -39,6 +39,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b2230;font-family:Pr
 #start .sub{display:inline-block;background:#12305e;color:#fff;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;margin:6px 0 14px}
 #start p{font-size:14.5px;line-height:1.7;margin:8px 0;color:#39445a}
 #start,#card,#panel,#toast{word-break:keep-all;overflow-wrap:break-word}
+#start p,#start td,#card span{text-wrap:balance}
+#start .intro{white-space:nowrap}
+@media (max-width:350px){#start .intro{font-size:13px}#start .in{padding:24px 14px}}
 #start .in{max-height:calc(100% - 8px);overflow:auto}
 #start table{margin:10px auto;border-collapse:collapse;font-size:13.5px;text-align:left}
 #start td{padding:5px 8px;vertical-align:top;line-height:1.6}
@@ -76,7 +79,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b2230;font-family:Pr
 <div id="start"><div class="in">
   <h1>AI꿈터 3D 체험공간</h1>
   <div class="sub">Play. Learn. Dream</div>
-  <p>화성바른초등학교 AI 융합형 교육실을<br>걸어 다니며 기구를 직접 살펴보고<br>작동해 보세요.</p>
+  <p class="intro">AI 융합형 교육실을 걸어 다니며<br>기구를 직접 살펴보고 작동해 보세요.</p>
   <table>
     <tr><td>컴퓨터</td><td>W A S D 또는 방향키로 이동<br>마우스를 누른 채 끌어 둘러보기<br>기구를 눌러 작동</td></tr>
     <tr><td>모바일</td><td>왼쪽 아래 조이스틱으로 이동<br>화면을 밀어 둘러보기<br>기구를 톡 눌러 작동</td></tr>
@@ -252,14 +255,18 @@ const fold={t:0,target:0,panels:[]};
   for(let i=0;i<n;i++){const g=grp(11.88-i*w,0,CZ+0.1);const pnl=new THREE.Group();pnl.position.x=-w/2;g.add(pnl);
     cb(w,0.06,0.05,fr,0,h-0.03,0,pnl);cb(w,0.08,0.05,fr,0,0.04,0,pnl);cb(0.05,h,0.05,fr,-w/2+0.025,h/2,0,pnl);cb(0.05,h,0.05,fr,w/2-0.025,h/2,0,pnl);
     const gl=new THREE.Mesh(new THREE.PlaneGeometry(w-0.1,h-0.14),mGlassK);gl.position.y=h/2;pnl.add(gl);
-    if(i%2===0)cb(0.02,0.14,0.07,mBlack,-w/2+0.07,1.05,0,pnl);
+    if(i===0)cb(0.025,0.3,0.09,mBlack,-w/2+0.07,1.1,0,pnl);else if(i%2===0)cb(0.02,0.14,0.07,mBlack,-w/2+0.07,1.05,0,pnl);
     fold.panels.push(g);}
   fold.w=w;bx(4.6,11.88,h,h+0.06,CZ+0.04,CZ+0.16,fr);
-  const hit=bx(4.6,11.88,0,h,CZ+0.06,CZ+0.14,new THREE.MeshBasicMaterial({visible:false}));
-  const fdef=reg(hit,{id:'fold',name:'폴딩도어',zone:'AI꿈터',mp:new THREE.Vector3(8.2,1.5,CZ),desc:'11짝 폴딩도어를 접으면 교실과 야외 AI놀이터가 하나로 이어집니다. 교실 수업과 야외 관찰 활동을 오가며 진행할 수 있습니다. 다시 누르면 닫힙니다.',act(){fold.target=fold.target?0:1;tone(300,0,0.25,'triangle',0.05);}});
-  fold.panels.forEach(g=>g.userData.it=fdef);col(4.6,11.88,CZ,CZ+0.2,()=>fold.t<0.75);col(11.1,11.88,CZ,CZ+0.9,()=>fold.t>0.5);
+  const hit=bx(4.6,11.88-w,0,h,CZ+0.06,CZ+0.14,new THREE.MeshBasicMaterial({visible:false}));
+  const fdef=reg(hit,{id:'fold',name:'폴딩도어',zone:'AI꿈터',mp:new THREE.Vector3(8.2,1.5,CZ),desc:'폴딩도어를 접으면 교실과 야외 AI놀이터가 하나로 이어집니다. 교실 수업과 야외 관찰 활동을 오가며 진행할 수 있습니다. 다시 누르면 닫힙니다. 맨 끝의 한 짝은 미닫이 유리문이라 폴딩도어를 접지 않아도 드나들 수 있습니다.',act(){fold.target=fold.target?0:1;tone(300,0,0.25,'triangle',0.05);}});
+  fold.panels.forEach((g,i)=>{if(i)g.userData.it=fdef;});col(4.6,11.88-w,CZ,CZ+0.2,()=>fold.t<0.75);col(11.88-w-0.75,11.88-w,CZ,CZ+0.9,()=>fold.t>0.5);
+  // 맨 끝 한 짝은 미닫이 유리문
+  const sd={o:0,hold:0,g:fold.panels[0]};sd.g.position.z=CZ+0.045;col(11.88-w,11.88,CZ,CZ+0.2,()=>sd.o<0.6);
+  sd.g.userData.it={id:'sdoor',name:'미닫이 유리문',zone:'AI꿈터',obj:sd.g,mp:new THREE.Vector3(11.88-w/2,1.5,CZ),desc:'폴딩도어 맨 끝의 한 짝은 미닫이 유리문입니다. 폴딩도어를 접지 않아도 이 문으로 야외 AI놀이터에 드나들 수 있습니다. 가까이 가면 열립니다.',act(){sd.hold=3;beep();}};items.push(sd.g.userData.it);
+  ups.push(dt=>{if(sd.hold>0)sd.hold-=dt;const near=Math.hypot(P.x-(11.88-w/2),P.z-(CZ+0.1))<1.6;const tg=(near||sd.hold>0)?1:0;const b4=sd.o;sd.o+=Math.sign(tg-sd.o)*Math.min(Math.abs(tg-sd.o),dt*1.8);if(b4===0&&sd.o>0)tone(520,0,0.12,'sine',0.04);sd.g.position.x=11.88-ease(sd.o)*(w-0.06);});
   ups.push(dt=>{hit.userData.pass=fold.t>0.5;fold.t+=Math.sign(fold.target-fold.t)*Math.min(Math.abs(fold.target-fold.t),dt*0.55);const th=ease(fold.t)*1.48,c=Math.cos(th),s=Math.sin(th);
-    fold.panels.forEach((g,i)=>{g.position.x=11.88-i*w*c;g.position.z=CZ+0.1+(i%2?w*s:0);g.rotation.y=i%2?-th:th;});});
+    fold.panels.forEach((g,i)=>{if(!i)return;const j=i-1;g.position.x=11.88-w-j*w*c;g.position.z=CZ+0.1+(j%2?w*s:0);g.rotation.y=j%2?-th:th;});});
 })();
 
 /* =========================================================
